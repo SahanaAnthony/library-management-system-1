@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Return Book - Library Management System{% endblock %}
+
+{% block content %}
+<h2>Return Book</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ borrow.book.title }}</h5>
+        <p class="card-text">
+            <strong>Borrowed by:</strong> {{ borrow.member.name }}<br>
+            <strong>Borrow Date:</strong> {{ borrow.borrow_date.strftime('%Y-%m-%d %H:%M') }}<br>
+            <strong>Due Date:</strong> {{ borrow.due_date.strftime('%Y-%m-%d') }}
+        </p>
+
+        {% if borrow.return_date %}
+            <p class="text-success">Already returned on {{ borrow.return_date.strftime('%Y-%m-%d %H:%M') }}</p>
+            {% if borrow.fine > 0 %}
+                <p class="text-danger">Fine: ${{ "%.2f"|format(borrow.fine) }}</p>
+            {% endif %}
+        {% else %}
+            <form method="POST">
+                <button type="submit" class="btn btn-success">Confirm Return</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

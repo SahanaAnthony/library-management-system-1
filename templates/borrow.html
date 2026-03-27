@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Borrow Book - Library Management System{% endblock %}
+
+{% block content %}
+<h2>Borrow Book</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="book_id" class="form-label">Select Book</label>
+        <select class="form-control" id="book_id" name="book_id" required>
+            <option value="">Choose a book...</option>
+            {% for book in books %}
+                <option value="{{ book.id }}">{{ book.title }} by {{ book.author }} ({{ book.available_quantity }} available)</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="member_id" class="form-label">Select Member</label>
+        <select class="form-control" id="member_id" name="member_id" required>
+            <option value="">Choose a member...</option>
+            {% for member in members %}
+                <option value="{{ member.id }}">{{ member.name }} ({{ member.email }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Borrow Book</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
